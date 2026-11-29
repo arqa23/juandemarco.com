@@ -235,6 +235,18 @@ PRINT_SERIES = [
 # (saved test choices in a browser are ignored). True brings it back.
 SETTINGS_ON = True
 
+# Visitor counting (Juan, 2026-11-29): GoatCounter, free, no cookies, nothing
+# stored in visitors' browsers, nothing visible on the page. Dashboard:
+# https://<GOATCOUNTER>.goatcounter.com . "" turns counting off everywhere.
+GOATCOUNTER = "juandemarco"
+# Paths are counted without ?v=… cache-busters (tagged utm_… links still reach GoatCounter
+# separately); a Gallery sheet opened from the wall keeps its number, e.g. /prints/sketches/#3.
+GC_TAG = (("  <script>window.goatcounter = {path: function (p) { p = p.split('?')[0];"
+           " return /^#\\d+$/.test(location.hash) ? p + location.hash : p; }};</script>\n"
+           f'  <script data-goatcounter="https://{GOATCOUNTER}.goatcounter.com/count"'
+           ' data-goatcounter-settings=\'{"no_events": true}\' async src="//gc.zgo.at/count.js"></script>\n')
+          if GOATCOUNTER else "")
+
 
 def page(title, section, body, body_class="", head_extra=""):
     out = _page(title, section, body, body_class, head_extra)
@@ -296,7 +308,7 @@ def _page(title, section, body, body_class="", head_extra=""):
   <script src="/type.js?v={ASSET_V}"></script>
   <script src="/images.js?v={ASSET_V}"></script>
   <script src="/site.js?v={ASSET_V}" defer></script>
-{head_extra}</head>
+{GC_TAG}{head_extra}</head>
 <body class="{body_class}">
 {body}
   <header class="site-header">

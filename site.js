@@ -1937,6 +1937,11 @@
       old.replaceWith(s);
     });
   }
+  // Visitor counting (GoatCounter, no cookies): a page opened in place counts
+  // like a normal page load; email and outside-link clicks count as events.
+  function gcCount(vars) {
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count(vars); } catch (err) {}
+  }
   var busy = false;
   function swapTo(url, push) {
     if (busy) return;
@@ -1962,6 +1967,7 @@
         if (push) history.pushState({}, '', url);
         if (push && isPhone()) window.scrollTo(0, 0);   // phone: a new page always opens at its top
         init();
+        gcCount({ referrer: '' });   // moving inside the site is not a new source
         busy = false;
       })
       .catch(function () { busy = false; location.href = url; });
@@ -1970,6 +1976,11 @@
     closeSettings();
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var a = e.target.closest && e.target.closest('a[href]');
+    if (a && /^mailto:/i.test(a.href)) gcCount({ event: true, path: 'click-email', title: 'Email', referrer: '' });
+    else if (a && /^https?:/i.test(a.href) && new URL(a.href).host !== location.host) {
+      var h = new URL(a.href).host.replace(/^www\./, '');
+      gcCount({ event: true, path: 'click-out-' + h, title: 'Outside link: ' + h, referrer: '' });
+    }
     if (!a || a.target || a.hasAttribute('download')) return;
     var url = new URL(a.href, location.href);
     if (url.origin !== location.origin || url.protocol.indexOf('http') !== 0) return;
