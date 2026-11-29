@@ -519,13 +519,12 @@ GALLERY_WORKS = [("sketches", k, "2:3", "portrait", 8, 12, "in") for k in (1, 2,
 # XVIII, XIX, XX, XXI), full 2:3 portrait sheets with their own frame line and
 # lettering, so they always hang upright (never turned).
 GALLERY_WORKS += [("sketches", k, "2:3", "portrait", 8, 12, "in") for k in (7, 8, 9, 10, 11)]
-GALLERY_UPRIGHT = {7, 8, 9, 10, 11}
+GALLERY_UPRIGHT = {7, 8, 9, 10, 11}   # (no longer used: nothing is turned now)
 GALLERY_COPIES = 3   # each work hangs three times: 11 works -> 33 sheets
 # TEST HANG (Juan, 2026-11-27): until there are more series, the sketches
 # hang several times each (GALLERY_COPIES), shuffled so neither a sketch nor an
-# orientation runs on. Since the upright plates (7-11) arrived, sketches 1-6
-# mostly hang landscape (their turned copies in rot/), so the wall keeps a mix
-# of both orientations. Fixed seed, so the order holds between visits; change it to reshuffle.
+# runs on. Since 2026-11-29 nothing is turned: every sketch hangs in its own
+# orientation (1-3 and 7-11 portrait, 4-6 landscape). Fixed seed, so the order holds between visits; change it to reshuffle.
 GALLERY_TEST_SEED = 7
 
 
@@ -535,8 +534,8 @@ def gallery_test_hang():
     out = []
     total = len(GALLERY_WORKS) * GALLERY_COPIES
     while len(out) < total:
-        cand = [(w, w[1] not in GALLERY_UPRIGHT and rnd.random() < .8 * (w[3] == "portrait") + .2 * (w[3] == "landscape"))
-                for w in GALLERY_WORKS for _ in range(GALLERY_COPIES)]
+        # every sketch in its own orientation, none turned (Juan, 2026-11-29)
+        cand = [(w, False) for w in GALLERY_WORKS for _ in range(GALLERY_COPIES)]
         out = []
         for _ in range(2000):
             if not cand:
@@ -544,9 +543,7 @@ def gallery_test_hang():
             c = cand[rnd.randrange(len(cand))]
             (slug, k, fam, ori, w, h, u), turned = c
             o = ("landscape" if ori == "portrait" else "portrait") if turned else ori
-            if out and out[-1][0][1] == k:
-                continue
-            if len(out) >= 2 and out[-1][1] == out[-2][1] == o:
+            if k in [x[0][1] for x in out[-2:]]:   # never twice in one row of three
                 continue
             cand.remove(c)
             if turned:
@@ -751,7 +748,7 @@ def main():
             rnd.shuffle(r)
         allp += r
     # a few of the line drawings hang turned a quarter (Juan, 2026-11-25)
-    allp = [(sl, nm, k, "rot/" + f, h, w) if rnd.random() < 0.27 and (ROOT / "images" / "prints" / sl / "rot" / f).exists()
+    allp = [(sl, nm, k, "rot/" + f, h, w) if False and (ROOT / "images" / "prints" / sl / "rot" / f).exists()
             else (sl, nm, k, f, w, h) for sl, nm, k, f, w, h in allp]
     # SOMA prints were on the wall in PR #48; off for now (Juan, 2026-11-26)
     # Gallery wall: shuffled prints of random sizes on a 12-column grid with one
