@@ -516,7 +516,7 @@ def ed_work():
 # first preview sketches (19:13, 19:15, 19:16), 4-9 the Family of Curves plates
 # (V, IX, XVIII, XIX, XX, XXI). All 2:3 portrait, 8 x 12 in, none turned.
 GALLERY_WORKS = [("sketches", k, "2:3", "portrait", 8, 12, "in") for k in range(1, 10)]
-GALLERY_COPIES = 3   # each work hangs three times: 9 works -> 27 sheets
+GALLERY_COPIES = 1   # each work hangs once, no duplicates (Juan, 2026-11-29)
 # TEST HANG (Juan, 2026-11-27): until there are more series, the sketches
 # hang several times each (GALLERY_COPIES), shuffled so the same sketch never
 # shows twice in a row of three. Fixed seed, so the order holds between visits;
