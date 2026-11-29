@@ -425,7 +425,7 @@ def img_v(m):
 
 def write(rel, text):
     if rel.endswith(".html"):
-        text = re.sub(r"/images/work/[\w./-]+?\.webp(?!\?)", img_v, text)
+        text = re.sub(r"/images/(?:work|prints)/[\w./-]+?\.webp(?!\?)", img_v, text)
     p = ROOT / rel
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(text, encoding="utf-8")
@@ -512,19 +512,15 @@ def ed_work():
 # once, in this fixed order. The older print series are mockups and stay off.
 # Fields: series slug, number in its room, sheet family, orientation, sheet
 # width, height, unit. Unknown values stay None (e.g. a work's own title).
-# Sketches 4-6 are the same sheet turned: 3:2 landscape, 12 x 8 in.
-GALLERY_WORKS = [("sketches", k, "2:3", "portrait", 8, 12, "in") for k in (1, 2, 3)] + \
-                [("sketches", k, "3:2", "landscape", 12, 8, "in") for k in (4, 5, 6)]
-# Sketches 7-11 (Juan, 2026-11-29): the Family of Curves plates (Plate V,
-# XVIII, XIX, XX, XXI), full 2:3 portrait sheets with their own frame line and
-# lettering, so they always hang upright (never turned).
-GALLERY_WORKS += [("sketches", k, "2:3", "portrait", 8, 12, "in") for k in (7, 8, 9, 10, 11)]
-GALLERY_UPRIGHT = {7, 8, 9, 10, 11}   # (no longer used: nothing is turned now)
-GALLERY_COPIES = 3   # each work hangs three times: 11 works -> 33 sheets
+# The set matches Juan's SKs\20261125_GallerySKs folder (2026-11-29): 1-3 the
+# first preview sketches (19:13, 19:15, 19:16), 4-9 the Family of Curves plates
+# (V, IX, XVIII, XIX, XX, XXI). All 2:3 portrait, 8 x 12 in, none turned.
+GALLERY_WORKS = [("sketches", k, "2:3", "portrait", 8, 12, "in") for k in range(1, 10)]
+GALLERY_COPIES = 3   # each work hangs three times: 9 works -> 27 sheets
 # TEST HANG (Juan, 2026-11-27): until there are more series, the sketches
-# hang several times each (GALLERY_COPIES), shuffled so neither a sketch nor an
-# runs on. Since 2026-11-29 nothing is turned: every sketch hangs in its own
-# orientation (1-3 and 7-11 portrait, 4-6 landscape). Fixed seed, so the order holds between visits; change it to reshuffle.
+# hang several times each (GALLERY_COPIES), shuffled so the same sketch never
+# shows twice in a row of three. Fixed seed, so the order holds between visits;
+# change it to reshuffle.
 GALLERY_TEST_SEED = 7
 
 
