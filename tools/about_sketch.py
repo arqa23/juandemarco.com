@@ -12,7 +12,7 @@ import numpy as np
 from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SRC = ROOT / "images" / "prints" / "sketches" / "bare" / "02.webp"
+SRC = ROOT / "images" / "about" / "sheet-bare.webp"   # the About drawing without its paper
 OUT = ROOT / "images" / "about"
 BOX = (121, 171, 828, 1258)          # the drawing's own bounds in the sheet
 WIDTHS = [300, 360, 440, 540, 707]   # 707 = full size

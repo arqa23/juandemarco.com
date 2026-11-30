@@ -138,7 +138,7 @@ ED_FEATURED = [
 ]
 ED_BELOW = []   # the smaller grid under a line (round 2), now empty
 # About: the drawing beside the text, on its own paper (Gallery sketch 02)
-ED_ABOUT_DRAWING = "/images/prints/sketches/02.webp"
+ED_ABOUT_DRAWING = "/images/about/sheet.webp"   # kept apart from the Gallery, so new sketches never change About
 
 
 # Written by tools/images.py: how each image sits in the frame (fit, focus).
@@ -437,7 +437,7 @@ def img_v(m):
 
 def write(rel, text):
     if rel.endswith(".html"):
-        text = re.sub(r"/images/(?:work|prints)/[\w./-]+?\.webp(?!\?)", img_v, text)
+        text = re.sub(r"/images/(?:work|prints|about)/[\w./-]+?\.webp(?!\?)", img_v, text)
     p = ROOT / rel
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(text, encoding="utf-8")
@@ -518,16 +518,16 @@ def ed_work():
             + '  </main>\n')
 
 
-# Gallery views (Juan, 2026-11-27). The real artworks so far: the six
-# Gallery sketches, each a complete 2:3 portrait sheet (paper included in
-# the image) at 8 x 12 in (Juan's file names: FOC_*_2x3_8x12). Each work
-# once, in this fixed order. The older print series are mockups and stay off.
+# Gallery views (Juan, 2026-11-27). The real artworks: the Gallery sketches,
+# each a complete 2:3 portrait sheet (paper included in the image) at 8 x 12 in
+# (Juan's file names: FOC_*_2x3_8x12). The older print series are mockups and stay off.
 # Fields: series slug, number in its room, sheet family, orientation, sheet
 # width, height, unit. Unknown values stay None (e.g. a work's own title).
-# The set matches Juan's SKs\20261125_GallerySKs folder (2026-11-29): 1-3 the
-# first preview sketches (19:13, 19:15, 19:16), 4-9 the Family of Curves plates
-# (V, IX, XVIII, XIX, XX, XXI). All 2:3 portrait, 8 x 12 in, none turned.
-GALLERY_WORKS = [("sketches", k, "2:3", "portrait", 8, 12, "in") for k in range(1, 10)]
+# The set matches Juan's SKs\20261125_GallerySKs folder (2026-11-30): 1-7 the
+# Family of Curves plates IV, VIII, IX, XVIII, XIX, XX, XXI (files *_paper_v10).
+# All 2:3 portrait, 8 x 12 in, none turned. The About drawing (the older preview
+# sketch) now lives in images/about/sheet.webp.
+GALLERY_WORKS = [("sketches", k, "2:3", "portrait", 8, 12, "in") for k in range(1, 8)]
 GALLERY_COPIES = 1   # each work hangs once, no duplicates (Juan, 2026-11-29)
 # TEST HANG (Juan, 2026-11-27): until there are more series, the sketches
 # hang several times each (GALLERY_COPIES), shuffled so the same sketch never
@@ -619,7 +619,7 @@ def e2_about(contact, legal):
     current page; the text beside it with the same hierarchy as Editorial."""
     contact = contact.replace(' id="email"', ' class="ed-email"').split("      <script>")[0]
     return ('  <main class="ed2 e2-about">\n    <h1 class="visually-hidden">About</h1>\n'
-            '    <div class="e2a-fig" aria-hidden="true"><i></i><img class="e2a-sheet" src="/images/prints/sketches/02.webp" width="1000" height="1500" alt="" loading="lazy" decoding="async" draggable="false"></div>\n'
+            f'    <div class="e2a-fig" aria-hidden="true"><i></i><img class="e2a-sheet" src="{ED_ABOUT_DRAWING}" width="1000" height="1500" alt="" loading="lazy" decoding="async" draggable="false"></div>\n'
             '    <div class="e2a-text">\n'
             f'      <p class="eda-lead">{html.escape(ABOUT[0])}</p>\n'
             f'      <p class="eda-body">{html.escape(ABOUT[1])}</p>\n'
