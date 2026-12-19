@@ -1039,7 +1039,10 @@
     pair(); pair();
     out.push.apply(out, sm.splice(0, 3));
     while (big.length) pair();
-    out.push.apply(out, sm);   // any left over (none with 4 + 7)
+    // 4 + 8 (River Rd added, 2026-12-19): one small tile is left over, so
+    // Wedges stands alone on the last row, in the middle column
+    if (sm.length === 1) sm[0].classList.add('edw-solo');
+    out.push.apply(out, sm);
     out.filter(Boolean).forEach(function (a) { feat.appendChild(a); });
     feat.classList.add('is-shuffled');
   }

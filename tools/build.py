@@ -109,6 +109,12 @@ PROJECTS = [
      "subtitle": "The Wiggle Effect",
      "meta": "2006 · Line drawings",
      "text": ["Description coming soon."]},
+    # Added 2026-12-19 (Juan): a minor project; images from the old juandemarco.us page (no text there)
+    {"slug": "14520-river-rd", "title": "14520 River Rd",
+     "desc": "",
+     "subtitle": "",
+     "meta": "",
+     "text": ["Description coming soon."]},
 ]
 # Years are Juan's (2026-11-27), kept in "meta" but hidden on the site; rooms show "subtitle". PLACEHOLDER Latin text and mediums (2026-11-07) until Juan sends the real ones.
 # Optional text per project: add "meta" (e.g. "2024 · Pigment print") and
@@ -134,7 +140,7 @@ ED_FEATURED = [
     [("parnell-residence", "small", "01.webp"), ("julius-ii", "lead", "01.webp")],
     [("american-promise", "lead", "01.webp"), ("family-of-curves", "small", "01.webp")],
     [("frankls-purposive-intention", "small", "01.webp"), ("talbot-road-residence", "lead", "01.webp")],
-    [("julius", "small", "03.webp"), ("the-conflicted-icon", "small", "01.webp"), ("wedges", "small", "01.webp")],   # Wedges always last (Juan, 2026-11-28)
+    [("julius", "small", "03.webp"), ("the-conflicted-icon", "small", "01.webp"), ("14520-river-rd", "small", "01.webp"), ("wedges", "small", "01.webp")],   # Wedges always last (Juan, 2026-11-28)
 ]
 ED_BELOW = []   # the smaller grid under a line (round 2), now empty
 # About: the drawing beside the text, on its own paper (Gallery sketch 02)
