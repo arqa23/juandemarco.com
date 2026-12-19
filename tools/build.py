@@ -109,6 +109,12 @@ PROJECTS = [
      "subtitle": "The Wiggle Effect",
      "meta": "2006 · Line drawings",
      "text": ["Description coming soon."]},
+    # Added 2026-12-19 (Juan): the seven Gallery sketches (Family of Curves Plates IV, VIII, IX, XVIII-XXI) as a project
+    {"slug": "family-of-curves-no-2", "title": "Family of Curves No. 2",
+     "desc": "",
+     "subtitle": "",
+     "meta": "2026 · Line drawings",
+     "text": ["Description coming soon."]},
     # Added 2026-12-19 (Juan): a minor project; images from the old juandemarco.us page (no text there)
     {"slug": "14520-river-rd", "title": "14520 River Rd",
      "desc": "",
@@ -140,7 +146,7 @@ ED_FEATURED = [
     [("parnell-residence", "small", "01.webp"), ("julius-ii", "lead", "01.webp")],
     [("american-promise", "lead", "01.webp"), ("family-of-curves", "small", "01.webp")],
     [("frankls-purposive-intention", "small", "01.webp"), ("talbot-road-residence", "lead", "01.webp")],
-    [("julius", "small", "03.webp"), ("the-conflicted-icon", "small", "01.webp"), ("14520-river-rd", "small", "01.webp"), ("wedges", "small", "01.webp")],   # Wedges always last (Juan, 2026-11-28)
+    [("julius", "small", "03.webp"), ("the-conflicted-icon", "small", "01.webp"), ("14520-river-rd", "small", "01.webp"), ("family-of-curves-no-2", "small", "cover.webp"), ("wedges", "small", "01.webp")],   # Wedges always last (Juan, 2026-11-28)
 ]
 ED_BELOW = []   # the smaller grid under a line (round 2), now empty
 # About: the drawing beside the text, on its own paper (Gallery sketch 02)
@@ -212,13 +218,13 @@ WORK_LAYOUTS = [("squares", "Squares"), ("float", "Float")]
 
 EMAIL_USER, EMAIL_DOMAIN = "juan", "juandemarco.com"
 
-NAV = [("home", "Home", "/"), ("work", "Work", "/work/"), ("prints", "Gallery", "/prints/"),
+NAV = [("home", "Home", "/"), ("work", "Work", "/work/"), ("prints", "Prints", "/prints/"),
        ("about", "About", "/about/")]
 
 
 # Print series (MOCKUP names and text). slug, name, source, short text.
 PRINT_SERIES = [
-    ("sketches", "Sketches", "Gallery sketches, 2026",
+    ("sketches", "Sketches", "Family of Curves, 2026",
      "Line studies drawn for print, 2:3 sheets at 8 \u00d7 12 in. Series text to come."),
     ("silhouettes", "Silhouettes", "From March of the Silhouettes, 2014",
      "Ink figures cut from the March of the Silhouettes drawings. Series text to come."),
@@ -602,10 +608,10 @@ def gallery_views():
                     f'<span class="gw-sheet">{img}</span>'
                     f'<span class="gw-label"><span class="gw-t">{html.escape(title)}</span>'
                     f'<span class="gw-m">{html.escape(meta)}</span></span></a></li>')
-    return ('  <main class="gx gx-page">\n    <h1 class="visually-hidden">Gallery</h1>\n    <ol class="gx-grid">\n'
+    return ('  <main class="gx gx-page">\n    <h1 class="visually-hidden">Prints</h1>\n    <ol class="gx-grid">\n'
             + "\n".join(cells) + '\n    </ol>\n  </main>\n'
             f'  <main class="gw gw-page" style="--sumw:{sumw};--maxh:{maxh};--n:{len(hang)}">\n'
-            '    <h1 class="visually-hidden">Gallery</h1>\n    <ol class="gw-row">\n'
+            '    <h1 class="visually-hidden">Prints</h1>\n    <ol class="gw-row">\n'
             + "\n".join(wall) + '\n    </ol>\n  </main>\n')
 
 
@@ -797,8 +803,8 @@ def main():
         mock = "" if slug == "sketches" else '        <p class="room-mock">Mockup: sections of existing drawings stand in for the final prints.</p>'
         room = f"""  <main class="room-page">
     <div class="room-top">
-      <span class="room-where"><a href="/prints/">Gallery</a> / {name}</span>
-      <a class="room-close" href="/prints/" aria-label="Close and go back to the Gallery">&times;</a>
+      <span class="room-where"><a href="/prints/">Prints</a> / {name}</span>
+      <a class="room-close" href="/prints/" aria-label="Close and go back to Prints">&times;</a>
     </div>
     <div class="room-layout" style="--ratio:{pw / ph:.4f}">
       <div class="slideshow room-show" data-count="{len(files)}">
@@ -820,9 +826,9 @@ def main():
     </div>
   </main>
 """
-        write(f"prints/{slug}/index.html", page(f"{name} \u00b7 Gallery", "prints", room, "inner room"))
-    write("prints/index.html", page("Gallery", "prints",
-        '  <main class="page page-wide prints-page">\n    <h1 class="visually-hidden">Gallery</h1>\n'
+        write(f"prints/{slug}/index.html", page(f"{name} \u00b7 Prints", "prints", room, "inner room"))
+    write("prints/index.html", page("Prints", "prints",
+        '  <main class="page page-wide prints-page">\n    <h1 class="visually-hidden">Prints</h1>\n'
         '    <div class="prints">\n' + "\n".join(items) + '\n    </div>\n  </main>\n' + gallery_views()
         + TO_TOP, "inner has-ed pg-gal"))
 
