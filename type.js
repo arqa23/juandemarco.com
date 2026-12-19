@@ -91,10 +91,13 @@
     if (off) return;
     // The look (Juan, 2026-12-19): light | dark | bw, kept in this browser.
     // Black & white = light mode in greys on plain white (style.css data-bw).
-    window.jdmLook = function (v) {
-      v = v === 'dark' || v === 'bw' ? v : 'light';
-      d.mode = v === 'dark' ? 'dark' : 'light';
-      if (v === 'bw') d.bw = '1'; else delete d.bw;
+    // Dark is the default (Juan, 2026-12-19), except Home, which is always light.
+    window.jdmLook = function (v, path) {
+      v = v === 'light' || v === 'bw' ? v : 'dark';
+      var home = /^\/(index\.html)?$/.test(path == null ? location.pathname : path);
+      var shown = home ? 'light' : v;
+      d.mode = shown === 'dark' ? 'dark' : 'light';
+      if (shown === 'bw') d.bw = '1'; else delete d.bw;
       return v;
     };
     window.jdmLook(localStorage.getItem('jdm-look'));

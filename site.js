@@ -1978,6 +1978,8 @@
         // this page's own view (Work, About, Gallery), set before it shows
         var dz = window.jdmDesign(window.jdmPageOf(new URL(url, location.href).pathname));
         if (dz) root.dataset.design = dz; else delete root.dataset.design;
+        // the look: dark by default, Home always light (Juan, 2026-12-19)
+        if (window.jdmLook) { var lv = null; try { lv = localStorage.getItem('jdm-look'); } catch (err) {} window.jdmLook(lv, new URL(url, location.href).pathname); }
         document.body.className = doc.body.className;
         document.body.innerHTML = doc.body.innerHTML;
         runScripts(document.body);
