@@ -1046,7 +1046,17 @@
     var big = mix(all.filter(function (a) { return a.classList.contains('edw-lead'); }));
     // Wedges always comes last, in the bottom row (Juan, 2026-11-28)
     var isW = function (a) { return /\/work\/wedges\//.test(a.getAttribute('href') || ''); };
-    var sm = mix(all.filter(function (a) { return !a.classList.contains('edw-lead') && !isW(a); })).concat(all.filter(isW));
+    var sm0 = all.filter(function (a) { return !a.classList.contains('edw-lead') && !isW(a); }), sm;
+    // Family of Curves No. 1 and No. 2 never side by side, nor in rows that
+    // touch (Juan, 2026-12-19): row of each small tile in the hang below
+    var ROW = [0, 1, 2, 2, 2, 3, 4, 5, 5, 5];
+    var fc = function (a) { return /\/work\/family-of-curves(-no-2)?\//.test(a.getAttribute('href') || ''); };
+    for (var tries = 0; tries < 200; tries++) {
+      sm = mix(sm0.slice());
+      var at = []; sm.forEach(function (a, i) { if (fc(a)) at.push(ROW[i]); });
+      if (at.length < 2 || Math.abs(at[0] - at[1]) >= 2) break;
+    }
+    sm = sm.concat(all.filter(isW));
     var side = Math.random() < .5 ? 0 : 1, out = [];
     function pair() {
       var M = big.shift(), m = sm.shift();
