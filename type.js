@@ -68,7 +68,7 @@
   // No settings button any more (Juan, 2026-11-27): every visitor sees the
   // defaults; choices saved in this browser earlier are ignored
   // Phones never get the settings (Juan, 2026-11-28): defaults only, as signed off
-  try { if (matchMedia('(max-width: 700px), (hover: none) and (pointer: coarse) and (max-height: 500px)').matches) document.documentElement.setAttribute('data-nosettings', '1'); } catch (e) {}
+  // Phones get the settings too now (Juan, 2026-12-19), dark by default like desktop
   var noBtn = document.documentElement.getAttribute('data-nosettings') === '1';
   var off = noBtn || document.documentElement.getAttribute('data-settings') === 'off';
   // Public settings (Juan, 2026-12-19): the box holds only the look and full
@@ -91,10 +91,13 @@
     if (off) return;
     // The look (Juan, 2026-12-19): light | dark | bw, kept in this browser.
     // Black & white = light mode in greys on plain white (style.css data-bw).
-    window.jdmLook = function (v) {
-      v = v === 'dark' || v === 'bw' ? v : 'light';
-      d.mode = v === 'dark' ? 'dark' : 'light';
-      if (v === 'bw') d.bw = '1'; else delete d.bw;
+    // Dark is the default (Juan, 2026-12-19), except Home, which is always light.
+    window.jdmLook = function (v, path) {
+      v = v === 'light' || v === 'bw' ? v : 'dark';
+      var home = /^\/(index\.html)?$/.test(path == null ? location.pathname : path);
+      var shown = home ? 'light' : v;
+      d.mode = shown === 'dark' ? 'dark' : 'light';
+      if (shown === 'bw') d.bw = '1'; else delete d.bw;
       return v;
     };
     window.jdmLook(localStorage.getItem('jdm-look'));

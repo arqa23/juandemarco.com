@@ -31,7 +31,8 @@
       document.body.appendChild(probe);
       var lx = probe.getBoundingClientRect().width || 50;
       probe.remove();
-      root.style.setProperty('--legal-mid', (lx + icon / 2) + 'px');
+      // centred between the window's left edge and the images (Juan, 2026-12-19 test; was lx + icon / 2)
+      root.style.setProperty('--legal-mid', (lx / 2) + 'px');
       root.style.setProperty('--legal-w', icon + 'px');
       root.style.setProperty('--legal-top', (gut + icon) + 'px');
     }
@@ -135,6 +136,8 @@
         aalign: root.dataset.aalign === 'right' ? 'Right' : 'Left',
         fs: document.fullscreenElement ? 'On' : 'Off',
       };
+      // iPhone Safari can't go full screen: no row there
+      pick.querySelectorAll('.pick-fs').forEach(function (b) { b.hidden = !root.requestFullscreen; });
       var look = root.dataset.bw ? 'bw' : (root.dataset.mode === 'dark' ? 'dark' : 'light');
       pick.querySelectorAll('button[data-look]').forEach(function (b) {
         var on = b.dataset.look === look;
@@ -1978,6 +1981,8 @@
         // this page's own view (Work, About, Gallery), set before it shows
         var dz = window.jdmDesign(window.jdmPageOf(new URL(url, location.href).pathname));
         if (dz) root.dataset.design = dz; else delete root.dataset.design;
+        // the look: dark by default, Home always light (Juan, 2026-12-19)
+        if (window.jdmLook) { var lv = null; try { lv = localStorage.getItem('jdm-look'); } catch (err) {} window.jdmLook(lv, new URL(url, location.href).pathname); }
         document.body.className = doc.body.className;
         document.body.innerHTML = doc.body.innerHTML;
         runScripts(document.body);
