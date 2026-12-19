@@ -1696,3 +1696,16 @@ body.home { background: var(--bg); }
 /* The four choices: a little air between the modes and Full screen */
 .mode-pick .pick-look { display: flex; flex-direction: column; gap: 7px; }
 .mode-pick .pick-fs { margin-top: 4px; }
+
+/* Phone (Juan, 2026-12-19 test): the settings button sits in the top bar, left
+   of the ×, so it never covers an image; its box opens just under the bar */
+@media (max-width: 700px), (hover: none) and (pointer: coarse) and (max-height: 500px) {
+  :root[data-phone="b"] .settings-corner {
+    --icon: 18px; top: calc(env(safe-area-inset-top, 0px) + var(--bar, 58px) / 2 - 9px); bottom: auto;
+    left: auto; right: calc(var(--ph-side, 24px) + 40px); z-index: 9;
+  }
+  :root[data-phone="b"] .mode-pick {
+    top: calc(env(safe-area-inset-top, 0px) + var(--bar, 58px)); bottom: auto;
+    left: auto; right: calc(var(--ph-side, 24px) - 12px); z-index: 9;
+  }
+}

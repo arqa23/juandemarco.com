@@ -68,7 +68,7 @@
   // No settings button any more (Juan, 2026-11-27): every visitor sees the
   // defaults; choices saved in this browser earlier are ignored
   // Phones never get the settings (Juan, 2026-11-28): defaults only, as signed off
-  try { if (matchMedia('(max-width: 700px), (hover: none) and (pointer: coarse) and (max-height: 500px)').matches) document.documentElement.setAttribute('data-nosettings', '1'); } catch (e) {}
+  // Phones get the settings too now (Juan, 2026-12-19), dark by default like desktop
   var noBtn = document.documentElement.getAttribute('data-nosettings') === '1';
   var off = noBtn || document.documentElement.getAttribute('data-settings') === 'off';
   // Public settings (Juan, 2026-12-19): the box holds only the look and full
