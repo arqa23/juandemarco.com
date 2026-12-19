@@ -135,6 +135,11 @@
         aalign: root.dataset.aalign === 'right' ? 'Right' : 'Left',
         fs: document.fullscreenElement ? 'On' : 'Off',
       };
+      var look = root.dataset.bw ? 'bw' : (root.dataset.mode === 'dark' ? 'dark' : 'light');
+      pick.querySelectorAll('button[data-look]').forEach(function (b) {
+        var on = b.dataset.look === look;
+        b.classList.toggle('is-on', on); b.setAttribute('aria-checked', String(on));
+      });
       pick.querySelectorAll('button[data-hv]').forEach(function (b) { b.classList.toggle('is-on', (root.dataset.hang || PREF_DEFAULTS.hang) === b.dataset.hv); });
       pick.classList.toggle('on-gal', !!document.querySelector('.prints'));
       pick.classList.toggle('on-room', document.body.classList.contains('room'));
@@ -153,6 +158,15 @@
       document.addEventListener('fullscreenchange', markPick);
       pick.addEventListener('click', function (e) {
         e.stopPropagation();
+        var lk = e.target.closest('button[data-look]');   // Dark / Light / Black & white (Juan, 2026-12-19)
+        if (lk) {
+          var v = window.jdmLook ? window.jdmLook(lk.dataset.look) : 'light';
+          delete root.dataset.wall; previewWall = null;
+          try { localStorage.setItem('jdm-look', v); } catch (err) {}
+          applyPhotos(); applyWall(); markPick();
+          dispatchEvent(new Event('resize'));   // the name and menu re-check their ink over images
+          return;
+        }
         var wv = e.target.closest('button[data-wv]');   // working mode: pick a Work layout
         if (wv) {
           try { localStorage.setItem('jdm-work', wv.dataset.wv); } catch (err) {}
