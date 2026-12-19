@@ -71,7 +71,10 @@
   try { if (matchMedia('(max-width: 700px), (hover: none) and (pointer: coarse) and (max-height: 500px)').matches) document.documentElement.setAttribute('data-nosettings', '1'); } catch (e) {}
   var noBtn = document.documentElement.getAttribute('data-nosettings') === '1';
   var off = noBtn || document.documentElement.getAttribute('data-settings') === 'off';
-  apply(off ? DEFAULTS : load());
+  // Public settings (Juan, 2026-12-19): the box holds only the look and full
+  // screen, so text styles and test choices saved in a browser are ignored
+  var pub = !!document.documentElement.getAttribute('data-public');
+  apply(off || pub ? DEFAULTS : load());
   try {
     var d = document.documentElement.dataset;
     d.theme = 'light';
@@ -86,11 +89,20 @@
     // Set here, before the page paints, so the wrong view never flashes.
     var dz = window.jdmDesign(window.jdmPageOf(location.pathname)); if (dz) d.design = dz;
     if (off) return;
+    // The look (Juan, 2026-12-19): light | dark | bw, kept in this browser.
+    // Black & white = light mode in greys on plain white (style.css data-bw).
+    window.jdmLook = function (v) {
+      v = v === 'dark' || v === 'bw' ? v : 'light';
+      d.mode = v === 'dark' ? 'dark' : 'light';
+      if (v === 'bw') d.bw = '1'; else delete d.bw;
+      return v;
+    };
+    window.jdmLook(localStorage.getItem('jdm-look'));
+    if (pub) return;
     // project text: off for good (Juan, 2026-11-26); the Text option is gone
     // dark mode on every new visit (Juan, 2026-11-26): a switch to light lasts
     // only for this visit (sessionStorage)
     if (localStorage.getItem('jdm-aframe') === 'off') delete d.aframe;   // About drawing on its paper (default on)
-    var sm = sessionStorage.getItem('jdm-mode'); if (sm === 'light' || sm === 'dark') d.mode = sm;
     // public settings (build.py SETTINGS_MODE): frames always on, no Framed option
     var keys = document.documentElement.getAttribute('data-public') ? ['work', 'hang'] : ['frame', 'work', 'hang'];
     keys.forEach(function (k) {

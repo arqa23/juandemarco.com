@@ -1679,4 +1679,20 @@ body.home { background: var(--bg); }
   :root[data-phone="b"] .home .nav { bottom: 62px; gap: 12px; }
   :root[data-phone="b"] .home .nav .nav-label { font-size: 14px !important; letter-spacing: .24em; }
 }
+
+/* Black & white (Juan, 2026-12-19): light mode turned to greys on a plain
+   white page. type.js sets data-bw="1" with data-mode="light". The filter on
+   <html> greys every image and the ink; the paper colours become pure white. */
+:root[data-bw="1"] { filter: grayscale(1); background: #fff; --mat: #fff; }
+:root[data-bw="1"] body,
+:root[data-bw="1"] body.inner:not(.photo),
+:root[data-bw="1"][data-theme="light"] .inner:not(.photo),
+:root[data-bw="1"][data-design="edit"] body.home {
+  --bg: #fff !important; --mat: #fff !important;
+  --fade: rgba(255,255,255,.5) !important; --fade-0: rgba(255,255,255,0) !important;
+  --ink: #1f1f1f; --ink-dim: #6b6b6b; --legal-ink: rgba(0,0,0,.55); --scroll-thumb: #c8c8c8;
 }
+:root[data-bw="1"] .inner:not(.photo) .card img { background: #ececec; }
+/* The four choices: a little air between the modes and Full screen */
+.mode-pick .pick-look { display: flex; flex-direction: column; gap: 7px; }
+.mode-pick .pick-fs { margin-top: 4px; }
