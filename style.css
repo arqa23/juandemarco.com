@@ -1709,3 +1709,8 @@ body.home { background: var(--bg); }
     left: auto; right: calc(var(--ph-side, 24px) - 12px); z-index: 9;
   }
 }
+/* Phone (Juan, 2026-12-19): no Full screen row; Prev / Next in the page ink (were link blue in dark mode) */
+@media (max-width: 700px), (hover: none) and (pointer: coarse) and (max-height: 500px) {
+  .mode-pick .pick-fs { display: none !important; }
+}
+.ph-pnav a { color: var(--ink); text-decoration: none; }
