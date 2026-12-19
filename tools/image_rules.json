@@ -113,5 +113,11 @@
  },
  "family-of-curves/06": {
   "skip": true
+ },
+ "14520-river-rd/02": {
+  "crop": "lr"
+ },
+ "14520-river-rd/03": {
+  "crop": "lr"
  }
 }

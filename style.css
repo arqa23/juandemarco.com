@@ -1143,6 +1143,7 @@ body.home .settings-btn, body.home .mode-pick { display: none !important; }
 .ed-work { width: calc(var(--ed-l) + var(--ed-w)); padding: var(--ed-2) 0 var(--ed-3) var(--ed-l); }
 .edw-feat { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ed-3) var(--ed-2); align-items: start; }
 .edw-lead { grid-column: span 2; }
+@media (min-width: 901px) { .edw-solo { grid-column: 2; } }   /* the one small tile left on the last row (site.js shuffleWork) */
 /* the smaller projects: one line above them, then the same 3-column grid */
 .edw-more {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ed-2) var(--ed-2); align-items: start;
