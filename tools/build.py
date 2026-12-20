@@ -264,9 +264,11 @@ GC_TAG = (("  <script>window.goatcounter = {path: function (p) { p = p.split('?'
 # this browser (localStorage jdm-look); type.js applies it before the page paints.
 LOOK_ROWS = (
     '    <div class="pick-layouts pick-look" role="radiogroup" aria-label="Mode">\n'
-    + "".join(f'      <button type="button" class="pick-row pick-opt" role="radio" aria-checked="false" data-look="{k}">{v}</button>\n'
+    + "".join(f'      <button type="button" class="pick-row pick-opt" role="{"checkbox" if k == "bw" else "radio"}" aria-checked="false" data-look="{k}">{v}</button>\n'
               for k, v in (("dark", "Dark mode"), ("light", "Light mode"), ("bw", "Black &amp; white")))
     + '    </div>\n'
+    # Work page only, desktop (Juan, 2026-12-20 test): the tiles centred in the window
+    '    <button type="button" class="pick-row pick-wc" data-tog="wcenter">Centred: <span></span></button>\n'
     '    <button type="button" class="pick-row pick-fs" data-tog="fs">Full screen: <span></span></button>\n')
 # Working mode only: the old test rows (Shift-click the icon still opens the text panel)
 TEST_ROWS = '    <button type="button" class="pick-row" data-tog="text">Text options</button>\n'

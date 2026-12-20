@@ -89,19 +89,25 @@
     // Set here, before the page paints, so the wrong view never flashes.
     var dz = window.jdmDesign(window.jdmPageOf(location.pathname)); if (dz) d.design = dz;
     if (off) return;
-    // The look (Juan, 2026-12-19): light | dark | bw, kept in this browser.
-    // Black & white = light mode in greys on plain white (style.css data-bw).
-    // Dark is the default (Juan, 2026-12-19), except Home, which is always light.
-    window.jdmLook = function (v, path) {
-      // a saved choice wins; otherwise light
-      v = v === 'light' || v === 'bw' || v === 'dark' ? v : 'light';   // light by default on desktop and phone (Juan, 2026-12-20)
+    // The look (Juan, 2026-12-19), kept in this browser (jdm-look): light |
+    // dark, plus "-bw" for black & white on top of either (Juan, 2026-12-20):
+    // light-bw = greys on plain white, dark-bw = greys on neutral charcoal.
+    // The old saved "bw" reads as light-bw. Light is the default on desktop
+    // and phone (Juan, 2026-12-20); Home is always light, in colour.
+    // jdmLook(v) applies v and returns it tidied; jdmLook(v, path, pick)
+    // with pick = light | dark | bw returns the look after that click.
+    window.jdmLook = function (v, path, pick) {
+      v = v === 'bw' ? 'light-bw' : v;
+      var base = /^dark/.test(v || '') ? 'dark' : 'light', bw = /-bw$/.test(v || '');
+      if (pick === 'bw') bw = !bw; else if (pick === 'light' || pick === 'dark') base = pick;
+      v = base + (bw ? '-bw' : '');
       var home = /^\/(index\.html)?$/.test(path == null ? location.pathname : path);
-      var shown = home ? 'light' : v;
-      d.mode = shown === 'dark' ? 'dark' : 'light';
-      if (shown === 'bw') d.bw = '1'; else delete d.bw;
+      d.mode = home ? 'light' : base;
+      if (bw && !home) d.bw = '1'; else delete d.bw;
       return v;
     };
     window.jdmLook(localStorage.getItem('jdm-look'));
+    if (localStorage.getItem('jdm-wcenter') === '1') d.wcenter = '1';   // Work centred in the window (settings test, Juan 2026-12-20)
     if (pub) return;
     // project text: off for good (Juan, 2026-11-26); the Text option is gone
     // dark mode on every new visit (Juan, 2026-11-26): a switch to light lasts
