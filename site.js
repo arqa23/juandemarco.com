@@ -135,7 +135,7 @@
         aframe: root.dataset.aframe === 'on' ? 'On' : 'Off',
         aalign: root.dataset.aalign === 'right' ? 'Right' : 'Left',
         fs: document.fullscreenElement ? 'On' : 'Off',
-        wcenter: root.dataset.wcenter ? 'On' : 'Off',
+        wcenter: { 1: 'Smaller', 2: 'Shifted' }[root.dataset.wcenter] || 'Off',
       };
       pick.querySelectorAll('.pick-wc').forEach(function (b) { b.hidden = !document.body.classList.contains('pg-work') || isPhone(); });
       // iPhone Safari can't go full screen: no row there
@@ -210,8 +210,10 @@
           applyFrame(); markPick(); return;
         }
         if (k === 'wcenter') {   // Work: centred in the window, or off centre (test, Juan 2026-12-20)
-          if (root.dataset.wcenter) delete root.dataset.wcenter; else root.dataset.wcenter = '1';
-          try { localStorage.setItem('jdm-wcenter', root.dataset.wcenter ? '1' : '0'); } catch (err) {}
+          // each click: Off -> Smaller (fits between the menus) -> Shifted (same size, moved) -> Off
+          var wc = { '': '1', '1': '2', '2': '' }[root.dataset.wcenter || ''];
+          if (wc) root.dataset.wcenter = wc; else delete root.dataset.wcenter;
+          try { localStorage.setItem('jdm-wcenter', wc || '0'); } catch (err) {}
           markPick(); dispatchEvent(new Event('resize')); return;
         }
         if (k === 'aalign') {   // About text: flush left or flush right (test)
