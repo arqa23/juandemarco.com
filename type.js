@@ -107,7 +107,7 @@
       return v;
     };
     window.jdmLook(localStorage.getItem('jdm-look'));
-    if (localStorage.getItem('jdm-wcenter') === '1') d.wcenter = '1';   // Work centred in the window (settings test, Juan 2026-12-20)
+    var wc0 = localStorage.getItem('jdm-wcenter'); if (wc0 === '1' || wc0 === '2') d.wcenter = wc0;   // Work centred in the window (settings test, Juan 2026-12-20)
     if (pub) return;
     // project text: off for good (Juan, 2026-11-26); the Text option is gone
     // dark mode on every new visit (Juan, 2026-11-26): a switch to light lasts

@@ -1722,8 +1722,9 @@ body.home { background: var(--bg); }
    To undo: delete this block. */
 @media (min-width: 701px) and (not ((hover: none) and (pointer: coarse) and (max-height: 500px))) {
   :root[data-design] body.pg-work .ed-work { --ed-l: calc(var(--edge) * 3); --ed-w: min(1440px, calc(100vw - var(--ed-l) - var(--ed-r))); }
-  body.pg-work .settings-corner, body.pg-work .to-top { left: var(--edge); }
-  body.pg-work .mode-pick { left: calc(var(--edge) + var(--legal-w, 18px) + max(10px, calc(12 * var(--s)))); }
+  /* every page now, not just Work (Juan, 2026-12-20) */
+  .settings-corner, .to-top { left: var(--edge); }
+  .mode-pick { left: calc(var(--edge) + var(--legal-w, 18px) + max(10px, calc(12 * var(--s)))); }
 }
 
 /* Black & white over dark mode (Juan, 2026-12-20): the same greys, on a
@@ -1742,7 +1743,10 @@ body.home { background: var(--bg); }
 /* Work, desktop (Juan, 2026-12-20 test, settings "Centred"): the tiles
    centred in the window, as wide as before, clear of the menu either side */
 @media (min-width: 701px) and (not ((hover: none) and (pointer: coarse) and (max-height: 500px))) {
-  :root[data-design][data-wcenter="1"] body.pg-work .ed-work { width: 100%; padding-left: 0; padding-right: 0; }
+  :root[data-design][data-wcenter] body.pg-work .ed-work { width: 100%; padding-left: 0; padding-right: 0; }
+  /* Smaller: narrowed so it clears the menu on both sides */
   :root[data-wcenter="1"] body.pg-work .ed-work > :not(h1) { width: min(1440px, calc(100% - 2 * var(--ed-r))); margin-left: auto; margin-right: auto; }
+  /* Shifted: the same size as off centre, moved over to the middle (Juan, 2026-12-20) */
+  :root[data-wcenter="2"] body.pg-work .ed-work > :not(h1) { width: min(1440px, calc(100vw - var(--edge) * 3 - var(--ed-r))); margin-left: auto; margin-right: auto; }
 }
 .mode-pick .pick-wc { margin-top: 4px; }
