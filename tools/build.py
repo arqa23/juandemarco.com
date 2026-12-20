@@ -267,8 +267,10 @@ LOOK_ROWS = (
     + "".join(f'      <button type="button" class="pick-row pick-opt" role="{"checkbox" if k == "bw" else "radio"}" aria-checked="false" data-look="{k}">{v}</button>\n'
               for k, v in (("dark", "Dark mode"), ("light", "Light mode"), ("bw", "Black &amp; white")))
     + '    </div>\n'
-    # Work page only, desktop (Juan, 2026-12-20 test): the tiles centred in the window
-    '    <button type="button" class="pick-row pick-wc" data-tog="wcenter">Centred: <span></span></button>\n'
+    # Work page only, desktop (Juan, 2026-12-20 test): Centred Off / Smaller / Shifted.
+    # Removed once Juan chose Smaller as the layout (type.js WORK_ALIGN); to bring
+    # the row back, restore this line:
+    # '    <button type="button" class="pick-row pick-wc" data-tog="wcenter">Centred: <span></span></button>\n'
     '    <button type="button" class="pick-row pick-fs" data-tog="fs">Full screen: <span></span></button>\n')
 # Working mode only: the old test rows (Shift-click the icon still opens the text panel)
 TEST_ROWS = '    <button type="button" class="pick-row" data-tog="text">Text options</button>\n'

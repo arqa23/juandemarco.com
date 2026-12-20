@@ -107,7 +107,12 @@
       return v;
     };
     window.jdmLook(localStorage.getItem('jdm-look'));
-    var wc0 = localStorage.getItem('jdm-wcenter'); if (wc0 === '1' || wc0 === '2') d.wcenter = wc0;   // Work centred in the window (settings test, Juan 2026-12-20)
+    // Work layout (Juan, 2026-12-20): centred and fitted between the menus is
+    // the default; the settings row is gone. To bring a layout back, set
+    // WORK_ALIGN: '1' = centred, smaller (current) / '2' = centred, same size
+    // as off centre / '' = off centre (tiles at 3 x the page margin, left).
+    var WORK_ALIGN = '1';
+    if (WORK_ALIGN) d.wcenter = WORK_ALIGN;
     if (pub) return;
     // project text: off for good (Juan, 2026-11-26); the Text option is gone
     // dark mode on every new visit (Juan, 2026-11-26): a switch to light lasts
