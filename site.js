@@ -2039,6 +2039,28 @@
     swapTo(url.href, true);
   });
   window.addEventListener('popstate', function () { swapTo(location.href, false); });
+  /* No link address in the corner (Juan, 2026-12-20): browsers show a link's
+     address in a box at the bottom left while the mouse rests on it, and a
+     page can't restyle that box. So while the mouse is over a link its
+     address is held aside (data-hhref) and put back the moment a button
+     goes down, so clicks, middle-clicks, right-click menus and keyboard use
+     all work as before. Mouse only: touch and keyboard are left alone. */
+  (function hideLinkPreview() {
+    function put(a) { if (a && a.hasAttribute('data-hhref')) { a.setAttribute('href', a.getAttribute('data-hhref')); a.removeAttribute('data-hhref'); } }
+    document.addEventListener('pointerover', function (e) {
+      if (e.pointerType !== 'mouse' || e.buttons) return;
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      a.setAttribute('data-hhref', a.getAttribute('href')); a.removeAttribute('href');
+    }, true);
+    document.addEventListener('pointerout', function (e) {
+      var a = e.target.closest && e.target.closest('a[data-hhref]');
+      if (a && !(e.relatedTarget && a.contains(e.relatedTarget))) put(a);
+    }, true);
+    document.addEventListener('pointerdown', function (e) { put(e.target.closest && e.target.closest('a[data-hhref]')); }, true);
+    document.addEventListener('focusin', function (e) { put(e.target.closest && e.target.closest('a[data-hhref]')); }, true);
+    addEventListener('blur', function () { document.querySelectorAll('a[data-hhref]').forEach(put); });
+  })();
   var wallTimer;
   window.addEventListener('resize', function () { place(); clearTimeout(wallTimer); wallTimer = setTimeout(layoutWall, 120); });
   document.addEventListener('keydown', function (e) {

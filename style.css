@@ -1750,3 +1750,12 @@ body.home { background: var(--bg); }
   :root[data-wcenter="2"] body.pg-work .ed-work > :not(h1) { width: min(1440px, calc(100vw - var(--edge) * 3 - var(--ed-r))); margin-left: auto; margin-right: auto; }
 }
 .mode-pick .pick-wc { margin-top: 4px; }
+
+/* About, desktop (Juan, 2026-12-20): a page that never scrolls, so no
+   scroll bar can ever show and fade out along its edges */
+@media (min-width: 701px) and (not ((hover: none) and (pointer: coarse) and (max-height: 500px))) {
+  html:has(.e2-about) { overflow: hidden; }
+  body:has(.e2-about) .scroller { overflow: hidden; scrollbar-width: none; }
+}
+/* links while the mouse is over them (site.js hideLinkPreview): still a link to the eye */
+a[data-hhref] { cursor: pointer; }
