@@ -1725,3 +1725,24 @@ body.home { background: var(--bg); }
   body.pg-work .settings-corner, body.pg-work .to-top { left: var(--edge); }
   body.pg-work .mode-pick { left: calc(var(--edge) + var(--legal-w, 18px) + max(10px, calc(12 * var(--s)))); }
 }
+
+/* Black & white over dark mode (Juan, 2026-12-20): the same greys, on a
+   neutral charcoal instead of white (light mode keeps the plain white above) */
+:root[data-bw="1"][data-mode="dark"] { background: #171717; --mat: #171717; }
+:root[data-bw="1"][data-mode="dark"] body,
+:root[data-bw="1"][data-mode="dark"] body.inner:not(.photo),
+:root[data-bw="1"][data-mode="dark"][data-theme="light"] .inner:not(.photo),
+:root[data-bw="1"][data-mode="dark"][data-design="edit"] body.home {
+  --bg: #171717 !important; --mat: #171717 !important;
+  --fade: rgba(23,23,23,.5) !important; --fade-0: rgba(23,23,23,0) !important;
+  --ink: #ececec; --ink-dim: rgba(236,236,236,.68); --legal-ink: rgba(236,236,236,.58); --scroll-thumb: #4a4a4a;
+}
+:root[data-bw="1"][data-mode="dark"] .inner:not(.photo) .card img { background: #222; }
+
+/* Work, desktop (Juan, 2026-12-20 test, settings "Centred"): the tiles
+   centred in the window, as wide as before, clear of the menu either side */
+@media (min-width: 701px) and (not ((hover: none) and (pointer: coarse) and (max-height: 500px))) {
+  :root[data-design][data-wcenter="1"] body.pg-work .ed-work { width: 100%; padding-left: 0; padding-right: 0; }
+  :root[data-wcenter="1"] body.pg-work .ed-work > :not(h1) { width: min(1440px, calc(100% - 2 * var(--ed-r))); margin-left: auto; margin-right: auto; }
+}
+.mode-pick .pick-wc { margin-top: 4px; }
