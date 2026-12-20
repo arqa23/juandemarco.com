@@ -1714,3 +1714,14 @@ body.home { background: var(--bg); }
   .mode-pick .pick-fs { display: none !important; }
 }
 .ph-pnav a { color: var(--ink); text-decoration: none; }
+
+/* Work, desktop (Juan, 2026-12-20 test): the tiles start three times as far
+   from the window edge as the name (3 x --edge); the name stays put. The
+   settings button and back-to-top move right so their left edges sit on the
+   old margin (--edge), and the settings box opens beside the button.
+   To undo: delete this block. */
+@media (min-width: 701px) and (not ((hover: none) and (pointer: coarse) and (max-height: 500px))) {
+  :root[data-design] body.pg-work .ed-work { --ed-l: calc(var(--edge) * 3); --ed-w: min(1440px, calc(100vw - var(--ed-l) - var(--ed-r))); }
+  body.pg-work .settings-corner, body.pg-work .to-top { left: var(--edge); }
+  body.pg-work .mode-pick { left: calc(var(--edge) + var(--legal-w, 18px) + max(10px, calc(12 * var(--s)))); }
+}

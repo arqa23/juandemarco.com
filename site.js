@@ -1043,18 +1043,24 @@
     if (isPhone()) { feat.classList.add('is-shuffled'); return; }   // phone: the set order, always
     function mix(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
     var all = [].slice.call(feat.querySelectorAll('.edw-item'));
-    var big = mix(all.filter(function (a) { return a.classList.contains('edw-lead'); }));
+    var big0 = all.filter(function (a) { return a.classList.contains('edw-lead'); }), big;
     // Wedges always comes last, in the bottom row (Juan, 2026-11-28)
     var isW = function (a) { return /\/work\/wedges\//.test(a.getAttribute('href') || ''); };
     var sm0 = all.filter(function (a) { return !a.classList.contains('edw-lead') && !isW(a); }), sm;
-    // Family of Curves No. 1 and No. 2 never side by side, nor in rows that
-    // touch (Juan, 2026-12-19): row of each small tile in the hang below
-    var ROW = [0, 1, 2, 2, 2, 3, 4, 5, 5, 5];
-    var fc = function (a) { return /\/work\/family-of-curves(-no-2)?\//.test(a.getAttribute('href') || ''); };
-    for (var tries = 0; tries < 200; tries++) {
-      sm = mix(sm0.slice());
-      var at = []; sm.forEach(function (a, i) { if (fc(a)) at.push(ROW[i]); });
-      if (at.length < 2 || Math.abs(at[0] - at[1]) >= 2) break;
+    // Pairs that never sit side by side, nor in rows that touch: Family of
+    // Curves No. 1 / No. 2 (Juan, 2026-12-19), Julius / Julius II (Juan,
+    // 2026-12-20). Row of each tile in the hang below: large tiles BROW,
+    // small tiles ROW (change these if the hang pattern or tile count changes)
+    var BROW = [0, 1, 3, 4], ROW = [0, 1, 2, 2, 2, 3, 4, 5, 5, 5];
+    var APART_W = [['family-of-curves', 'family-of-curves-no-2'], ['julius', 'julius-ii']];
+    var slug = function (a) { var m = (a.getAttribute('href') || '').match(/\/work\/([^\/]+)\//); return m ? m[1] : ''; };
+    for (var tries = 0; tries < 400; tries++) {
+      big = mix(big0.slice()); sm = mix(sm0.slice());
+      var rowOf = {};
+      big.forEach(function (a, i) { rowOf[slug(a)] = BROW[i]; });
+      sm.forEach(function (a, i) { rowOf[slug(a)] = ROW[i]; });
+      var ok = APART_W.every(function (p) { return !(p[0] in rowOf) || !(p[1] in rowOf) || Math.abs(rowOf[p[0]] - rowOf[p[1]]) >= 2; });
+      if (ok) break;
     }
     sm = sm.concat(all.filter(isW));
     var side = Math.random() < .5 ? 0 : 1, out = [];

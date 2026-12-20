@@ -93,10 +93,8 @@
     // Black & white = light mode in greys on plain white (style.css data-bw).
     // Dark is the default (Juan, 2026-12-19), except Home, which is always light.
     window.jdmLook = function (v, path) {
-      // phones open in light (Juan, 2026-12-19); a saved choice still wins
-      var phone = false;
-      try { phone = matchMedia('(max-width: 700px), (hover: none) and (pointer: coarse) and (max-height: 500px)').matches; } catch (e) {}
-      v = v === 'light' || v === 'bw' || v === 'dark' ? v : (phone ? 'light' : 'dark');
+      // a saved choice wins; otherwise light
+      v = v === 'light' || v === 'bw' || v === 'dark' ? v : 'light';   // light by default on desktop and phone (Juan, 2026-12-20)
       var home = /^\/(index\.html)?$/.test(path == null ? location.pathname : path);
       var shown = home ? 'light' : v;
       d.mode = shown === 'dark' ? 'dark' : 'light';
