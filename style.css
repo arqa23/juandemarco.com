@@ -1759,3 +1759,23 @@ body.home { background: var(--bg); }
 }
 /* links while the mouse is over them (site.js hideLinkPreview): still a link to the eye */
 a[data-hhref] { cursor: pointer; }
+
+/* Noir (Juan, 2026-12-23): Black & white gets a film-noir punch in both
+   light and dark mode. Pictures get harder contrast (deep blacks, bright
+   highlights); the page ink goes to near-black / near-white and the dark
+   page deepens toward black. To undo: delete this block. */
+:root[data-bw="1"] img { filter: contrast(1.45) brightness(1.04); }
+:root[data-bw="1"] body,
+:root[data-bw="1"] body.inner:not(.photo),
+:root[data-bw="1"][data-theme="light"] .inner:not(.photo),
+:root[data-bw="1"][data-design="edit"] body.home { --ink: #0a0a0a; --ink-dim: #4a4a4a; --legal-ink: rgba(0,0,0,.7); }
+:root[data-bw="1"][data-mode="dark"] { background: #0b0b0b; --mat: #0b0b0b; }
+:root[data-bw="1"][data-mode="dark"] body,
+:root[data-bw="1"][data-mode="dark"] body.inner:not(.photo),
+:root[data-bw="1"][data-mode="dark"][data-theme="light"] .inner:not(.photo),
+:root[data-bw="1"][data-mode="dark"][data-design="edit"] body.home {
+  --bg: #0b0b0b !important; --mat: #0b0b0b !important;
+  --fade: rgba(11,11,11,.5) !important; --fade-0: rgba(11,11,11,0) !important;
+  --ink: #fafafa; --ink-dim: rgba(250,250,250,.78); --legal-ink: rgba(250,250,250,.66);
+}
+:root[data-bw="1"][data-mode="dark"] .inner:not(.photo) .card img { background: #161616; }
