@@ -1764,7 +1764,7 @@ a[data-hhref] { cursor: pointer; }
    light and dark mode. Pictures get harder contrast (deep blacks, bright
    highlights); the page ink goes to near-black / near-white and the dark
    page deepens toward black. To undo: delete this block. */
-:root[data-bw="1"] img { filter: contrast(1.45) brightness(1.04); }
+:root[data-bw="1"] img { filter: contrast(1.2) brightness(.95); }   /* was contrast(1.45) brightness(1.04): burned out sketches and white images (Juan, 2026-12-23) */
 :root[data-bw="1"] body,
 :root[data-bw="1"] body.inner:not(.photo),
 :root[data-bw="1"][data-theme="light"] .inner:not(.photo),
