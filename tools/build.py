@@ -282,7 +282,7 @@ TEST_ROWS = '    <button type="button" class="pick-row" data-tog="text">Text opt
 SITE_URL = "https://juandemarco.com"
 DESCRIPTION = ("Juan De Marco is a licensed architect and artist who makes "
                "architecture, objects and drawings.")
-SAME_AS = ["https://juandemarco.us"]
+SAME_AS = ["https://juandemarco.us", "https://www.linkedin.com/in/juandemarco/"]
 PERSON_LD = json.dumps({
     "@context": "https://schema.org",
     "@type": "Person",
