@@ -49,3 +49,5 @@ Disallow: /
 
 User-agent: *
 Allow: /
+
+Sitemap: https://juandemarco.com/sitemap.xml
