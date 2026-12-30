@@ -276,6 +276,27 @@ LOOK_ROWS = (
 TEST_ROWS = '    <button type="button" class="pick-row" data-tog="text">Text options</button>\n'
 
 
+# What search engines show under the site name, and the hidden "who this is"
+# card for Google (2026-12-30): lets Google tie juandemarco.com to Juan and to
+# the older juandemarco.us. Visitors never see either.
+SITE_URL = "https://juandemarco.com"
+DESCRIPTION = ("Juan De Marco is a licensed architect and artist who makes "
+               "architecture, objects and drawings.")
+SAME_AS = ["https://juandemarco.us"]
+PERSON_LD = json.dumps({
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Juan De Marco",
+    "url": SITE_URL + "/",
+    "jobTitle": "Architect and artist",
+    "description": DESCRIPTION,
+    "alumniOf": ["Princeton University", "Illinois Institute of Technology"],
+    "sameAs": SAME_AS,
+}, ensure_ascii=False, indent=2)
+PERSON_TAG = ('  <script type="application/ld+json">\n' + PERSON_LD + '\n  </script>\n')
+SITEMAP = []  # pages for sitemap.xml, filled by write()
+
+
 def page(title, section, body, body_class="", head_extra=""):
     out = _page(title, section, body, body_class, head_extra)
     if not SETTINGS_ON:
@@ -329,14 +350,14 @@ def _page(title, section, body, body_class="", head_extra=""):
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{html.escape(full_title)}</title>
-  <meta name="description" content="Juan De Marco">
+  <meta name="description" content="{html.escape(DESCRIPTION)}">
   <meta name="robots" content="noai, noimageai">
   <link rel="preload" href="/fonts/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css?v={ASSET_V}">
   <script src="/type.js?v={ASSET_V}"></script>
   <script src="/images.js?v={ASSET_V}"></script>
   <script src="/site.js?v={ASSET_V}" defer></script>
-{GC_TAG}{head_extra}</head>
+{GC_TAG}{PERSON_TAG if section == "home" else ""}{head_extra}</head>
 <body class="{body_class}">
 {body}
   <header class="site-header">
@@ -462,6 +483,8 @@ def img_v(m):
 
 
 def write(rel, text):
+    if rel.endswith("index.html") and 'http-equiv="refresh"' not in text:
+        SITEMAP.append("/" + rel[:-len("index.html")])
     if rel.endswith(".html"):
         text = re.sub(r"/images/(?:work|prints|about)/[\w./-]+?\.webp(?!\?)", img_v, text)
     p = ROOT / rel
@@ -887,6 +910,13 @@ def main():
     write("contact/index.html", '<!doctype html>\n<meta charset="utf-8">\n<title>About</title>\n'
           '<meta http-equiv="refresh" content="0; url=/about/">\n<link rel="canonical" href="/about/">\n'
           '<a href="/about/">About</a>\n')
+    # sitemap.xml: every real page, so Google finds all of them (2026-12-30)
+    # Old print mock-up rooms are not linked anywhere, so they stay out; only
+    # the Gallery's own room (Sketches) is listed.
+    live = [u for u in sorted(set(SITEMAP)) if not u.startswith("/prints/") or u in ("/prints/", "/prints/sketches/")]
+    urls = "".join(f"  <url><loc>{SITE_URL}{u}</loc></url>\n" for u in live)
+    (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '</urlset>\n', encoding="utf-8")
     print("built", 5 + len(PROJECTS), "pages")
 
 
